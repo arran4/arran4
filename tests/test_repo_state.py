@@ -38,6 +38,17 @@ class TestRepoState(unittest.TestCase):
         self.assertIn("other/new", changes["Default branch"][0])
         self.assertIn("Re-enabled", compare(new, old))
 
+    def test_repository_settings_and_nullable_fields(self):
+        old = snapshot([repo(is_template=False, has_issues=True,
+                             has_discussions=False, has_wiki=True)], [])
+        new = snapshot([repo(fork=True, is_template=True, has_issues=False,
+                             has_discussions=True, has_wiki=False,
+                             language=None)], [])
+        self.assertEqual(set(compare(old, new)), {
+            "Fork status", "Template status", "Issues enabled",
+            "Discussions enabled", "Wiki enabled", "Primary language"})
+        self.assertEqual(compare(old, old), {})
+
     def test_disappearance_is_not_deletion_or_archive(self):
         changes = compare(snapshot([], [repo()]), {})
         self.assertEqual(set(changes), {"No longer observed"})

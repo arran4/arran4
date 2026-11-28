@@ -113,25 +113,25 @@ def render_report(repo_changes, languages, format_card, parse_date,
     print("| Tracked changes | Count |", file=out)
     print("| --- | ---: |", file=out)
     for label, count in [
-        ("Repositories with changes", len(repos)),
-        ("New stars", len(added_stars)),
-        ("Other repository additions", len(added_repos)),
-        ("Removed repositories", len(removed_repos)),
+        ("Repositories with table changes", len(repos)),
+        ("New starred-table entries", len(added_stars)),
+        ("Other new table entries", len(added_repos)),
+        ("Removed from tables", len(removed_repos)),
         ("Description changes", len(descriptions)),
         ("Topic/tag changes", len(tags)),
         ("Homepage changes", len(homepages)),
         ("License changes", len(licenses)),
-        ("Renames or transfers", len(renames)),
+        ("Possible renames or transfers (table matching)", len(renames)),
         ("Latest-release changes", len(releases)),
     ]:
         print(f"| {label} | {count} |", file=out)
-    print("\nCounts describe changes to tracked records, not all releases published during the week.", file=out)
+    print("\nCounts describe changes to table rows, not all releases published during the week. A row appearing or disappearing does not establish repository creation or deletion. See repository state changes for lifecycle comparisons.", file=out)
 
     if added_stars or added_repos or removed_repos:
-        print("\n## Stars and repository membership", file=out)
-        _print_items(out, "New stars", added_stars)
-        _print_items(out, "Other additions", added_repos)
-        _print_items(out, "Removed repositories", removed_repos)
+        print("\n## Table membership changes", file=out)
+        _print_items(out, "New starred-table entries", added_stars)
+        _print_items(out, "Other new table entries", added_repos)
+        _print_items(out, "Removed from tables", removed_repos)
 
     if descriptions or tags or homepages or licenses or renames:
         print("\n## Metadata changes", file=out)
@@ -148,7 +148,7 @@ def render_report(repo_changes, languages, format_card, parse_date,
         _print_items(out, "Topics and tags (+added, −removed)", tags)
         _print_items(out, "Homepages", homepages)
         _print_items(out, "Licenses", licenses)
-        _print_items(out, "Renames and transfers", renames)
+        _print_items(out, "Possible renames and transfers (table matching)", renames)
 
     if releases:
         print("\n## Release digest\n", file=out)

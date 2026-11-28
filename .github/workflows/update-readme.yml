@@ -41,6 +41,17 @@ jobs:
             echo
             echo "Changes since the previous merged repository-table snapshot (normally one week)."
             echo
+            previous_state=$(mktemp)
+            trap 'rm -f "$previous_state"' EXIT
+            if git cat-file -e HEAD:repo_state.json 2>/dev/null; then
+              git show HEAD:repo_state.json > "$previous_state"
+              python3 scripts/repo_state.py report repo_state.json "$previous_state"
+            else
+              python3 scripts/repo_state.py report repo_state.json
+            fi
+            echo
+            echo "## Profile table changes"
+            echo
             if ! git diff --quiet -- README.md starred.md licenses.md; then
               git diff -- README.md starred.md licenses.md | python3 scripts/parse_diff.py
             else

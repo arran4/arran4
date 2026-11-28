@@ -423,3 +423,6 @@ jq -s '
   def get_name: .full_name // (if .owner.login? then .owner.login + "/" + .name else .name end);
   [.[][] | select(get_name != null and .language != null)] | map({key: get_name, value: .language}) | from_entries
 ' "$ALL" "$ALL_STARRED" > "$LANGUAGES_FILE"
+
+# Capture all public owned and starred repositories, even those filtered out of tables.
+python3 scripts/repo_state.py snapshot "$ALL" "$ALL_STARRED" repo_state.json

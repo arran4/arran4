@@ -62,7 +62,7 @@ class TestWeeklyDigest(unittest.TestCase):
         star = Repo('example/star', star=True, added=True, desc='Useful tool',
                     release='v4 (2026-11-12)')
         text = render(star)
-        self.assertIn('| New stars | 1 |', text)
+        self.assertIn('| New starred-table entries | 1 |', text)
         self.assertIn('Useful tool; latest v4', text)
         self.assertIn('| Latest-release changes | 0 |', text)
 

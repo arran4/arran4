@@ -88,6 +88,50 @@ def fetch_repos():
 
 
 
+def fetch_open_counts(repo):
+    """Count open issues and PRs separately (GitHub's issues endpoint includes PRs)."""
+    issues_enabled = repo.get('has_issues', True)
+    # Repository metadata combines issues and PRs. A zero is sufficient.
+    if repo.get('open_issues_count') == 0:
+        return (0 if issues_enabled else 'disabled', 0)
+
+    endpoint = 'issues' if issues_enabled else 'pulls'
+    issues, prs = (0 if issues_enabled else 'disabled'), 0
+    page = 1
+    while True:
+        url = f"https://api.github.com/repos/{repo['full_name']}/{endpoint}?state=open&per_page=100&page={page}"
+        req = urllib.request.Request(url)
+        token = os.environ.get('GITHUB_TOKEN')
+        if token:
+            req.add_header('Authorization', f'Bearer {token}')
+        req.add_header('Accept', 'application/vnd.github.v3+json')
+        response = fetch_with_backoff(req, ignore_errors=[404, 410])
+        if response is None:
+            # Do not present missing or inaccessible data as zero.
+            return (None if issues_enabled else 'disabled', None)
+        items = json.loads(response)
+        for item in items:
+            if not issues_enabled or 'pull_request' in item:
+                prs += 1
+            else:
+                issues += 1
+        if len(items) < 100:
+            return issues, prs
+        page += 1
+
+
+def collect_open_counts(repos, names):
+    """Fetch once per displayed public repository, even if it appears repeatedly."""
+    counts = {}
+    for repo in repos:
+        if repo.get('private') is not False or repo.get('visibility', 'public') != 'public':
+            continue
+        name = repo['name'].casefold()
+        if name in names and name not in counts:
+            counts[name] = fetch_open_counts(repo)
+    return counts
+
+
 def fetch_prs_for_month():
     now = datetime.datetime.now(datetime.timezone.utc)
     first_day_of_this_month = now.replace(day=1, hour=0, minute=0, second=0, microsecond=0)
@@ -259,11 +303,18 @@ def group_repos_by_milestone(repos_list):
 
     return groups
 
-def generate_markdown(repos, prs, commits_ahead):
+def generate_markdown(repos, prs, commits_ahead, open_counts):
+    def stats(name):
+        issues, pulls = open_counts.get(name.casefold(), (None, None))
+        issues = 'unknown' if issues is None else issues
+        pulls = 'unknown' if pulls is None else pulls
+        return f' (Issues: {issues}, PRs: {pulls})'
+
     non_forks = [r for r in repos if not r['fork']]
     forks = [r for r in repos if r['fork']]
 
     lines = [f"Hi @{USER}, here is your monthly repository report!"]
+    lines.append("\nIssue and PR counts are open at report generation time, including draft PRs.")
     lines.append("\nThese public, non-archived repositories haven't seen activity in the last month.")
 
     def add_repo_groups(repo_list, repo_type):
@@ -278,7 +329,7 @@ def generate_markdown(repos, prs, commits_ahead):
                 continue
             lines.append(f"- **{milestone}**")
             for repo in repos_in_group:
-                lines.append(f"  - [{repo['name']}]({repo['url']}) - Last activity: {repo['pushed_at'].strftime('%Y-%m-%d')}")
+                lines.append(f"  - [{repo['name']}]({repo['url']}) - Last activity: {repo['pushed_at'].strftime('%Y-%m-%d')}{stats(repo['name'])}")
 
     lines.append("\n## Non-Forks")
     add_repo_groups(non_forks, "non-forks")
@@ -289,7 +340,7 @@ def generate_markdown(repos, prs, commits_ahead):
     if prs:
         lines.append("\n## Pull Requests This Month")
         for repo_name, url, count in prs:
-            lines.append(f"- [{repo_name}]({url}): {count} PR(s)")
+            lines.append(f"- [{repo_name}]({url}): {count} PR(s){stats(repo_name)}")
 
     if commits_ahead:
         now = datetime.datetime.now(datetime.timezone.utc)
@@ -301,7 +352,7 @@ def generate_markdown(repos, prs, commits_ahead):
             lines.append("\n## Longest distance between latest commit and release where release is older")
             for c in older_releases:
                 days_diff = (c['latest_commit_date'] - c['release_date']).days
-                lines.append(f"- [{c['repo_name']}]({c['url']}): {c['ahead_by']} commits ahead of {c['tag_name']} ({days_diff} days after release)")
+                lines.append(f"- [{c['repo_name']}]({c['url']}): {c['ahead_by']} commits ahead of {c['tag_name']} ({days_diff} days after release){stats(c['repo_name'])}")
 
         # 2. Longest distance between latest commit and now
         valid_commits = [c for c in commits_ahead if c['latest_commit_date'] > datetime.datetime.min.replace(tzinfo=datetime.timezone.utc)]
@@ -310,7 +361,7 @@ def generate_markdown(repos, prs, commits_ahead):
             lines.append("\n## Longest distance between latest commit and now")
             for c in valid_commits:
                 days_diff = (now - c['latest_commit_date']).days
-                lines.append(f"- [{c['repo_name']}]({c['url']}): {c['ahead_by']} commits ahead of {c['tag_name']} ({days_diff} days ago)")
+                lines.append(f"- [{c['repo_name']}]({c['url']}): {c['ahead_by']} commits ahead of {c['tag_name']} ({days_diff} days ago){stats(c['repo_name'])}")
 
     return '\n'.join(lines)
 
@@ -351,7 +402,11 @@ def main():
     ]
     commits_ahead = fetch_commits_ahead(commits_ahead_repos)
 
-    markdown_body = generate_markdown(filtered_repos, prs, commits_ahead)
+    names = {r['name'].casefold() for r in filtered_repos}
+    names.update(name.casefold() for name, _, _ in prs)
+    names.update(c['repo_name'].casefold() for c in commits_ahead)
+    open_counts = collect_open_counts(repos, names)
+    markdown_body = generate_markdown(filtered_repos, prs, commits_ahead, open_counts)
 
     title = f"Monthly Repository Report - {datetime.datetime.now(datetime.timezone.utc).strftime('%B %Y')}"
 

@@ -205,15 +205,21 @@ Have questions or feedback? [Open an issue](https://github.com/arran4/arran4/iss
 | [arran4/arrans_overlay](https://github.com/arran4/arrans_overlay) [🔗](https://arran4.github.io/arrans_overlay/) | Arrans Gentoo Overlay | gentoo, overlay |
 | [arran4/gentoo-packages](https://github.com/arran4/gentoo-packages) [🔗](https://arran4.github.io/gentoo-packages/) | Gentoo packages | gentoo, generated-sites, gentoo-packages |
 
-### github + github-actions + go
-| Repository | Description | Tags |
-|---|---|---|
-| [arran4/issue-snooze](https://github.com/arran4/issue-snooze) | A GitHub bot that lets you snooze issues and pull requests using comments, automatically reminding you when they're due. | github + github-actions + go, automation, github-bot, github-issues, issue-tracker, reminders, snooze, webhooks |
-
 ### github + kde + ui
 | Repository | Description | Tags |
 |---|---|---|
 | [arran4/kgithub-notify](https://github.com/arran4/kgithub-notify) | A sleek GitHub notification system tray application written natively in C++ using Qt6 and KDE Frameworks 6 (KF6). It quietly monitors your GitHub account, notifying you when there are new notifications, and provides a rich desktop interface to manage themGithub notifier for KDE | github + kde + ui, api, notifier, qt |
+
+### github-actions + go
+| Repository | Description | Tags |
+|---|---|---|
+| [arran4/issue-snooze](https://github.com/arran4/issue-snooze) | A GitHub bot that lets you snooze issues and pull requests using comments, automatically reminding you when they're due. | github-actions + go, automation, github, github-bot, github-issues, issue-tracker, reminders, snooze, webhooks |
+| [arran4/jmap-sieve-action](https://github.com/arran4/jmap-sieve-action) [🔗](https://arran4.github.io/jmap-sieve-action/) | Deploy and verify Sieve mail filtering scripts using JMAP (RFC 9661). | github-actions + go, deployment, email, jmap, mail-filtering, rfc9661, sieve, stalwart |
+
+### github-actions + test
+| Repository | Description | Tags |
+|---|---|---|
+| [arran4/stalwart-sieve-test-action](https://github.com/arran4/stalwart-sieve-test-action) [🔗](https://arran4.github.io/stalwart-sieve-test-action/) | Test Sieve mail filtering scripts against email fixtures using the Stalwart Sieve interpreter. | github-actions + test, email, mail-filtering, rust, sieve, sieve-rs, stalwart, unit-testing |
 
 ### go
 | Repository | Description | Tags |
@@ -288,6 +294,7 @@ Have questions or feedback? [Open an issue](https://github.com/arran4/arran4/iss
 | [arran4/homebrew-tap](https://github.com/arran4/homebrew-tap) | My homebrew tap semiautomated.. maybe? | homebrew, homebrew-tap, tap |
 | [arran4/idea-txtar-support-plugin](https://github.com/arran4/idea-txtar-support-plugin) [🔗](https://plugins.jetbrains.com/plugin/30286-txtar-file-support) | Jetbrains Idea txtar support plugin | idea, java, jetbrains, plugin, txtar |
 | [arran4/kmail-eselect-news](https://github.com/arran4/kmail-eselect-news) |  |  |
+| [arran4/kmail-object-storage-receive](https://github.com/arran4/kmail-object-storage-receive) |  |  |
 | [arran4/lxa](https://github.com/arran4/lxa) | ls with extended attributes | fs-attr, linux, ls, xattr, xdp |
 | [arran4/pocketchip-apt-rescue](https://github.com/arran4/pocketchip-apt-rescue) | Pocketchip original firmware re-routing proxy for debian upgrades | chip, debian, frimware-update, pocketchpi |
 | [arran4/resume](https://github.com/arran4/resume) | Arrans Resume | cv, resume, typst |

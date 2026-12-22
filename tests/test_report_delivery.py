@@ -2,7 +2,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from scripts.report_delivery import LIMIT, MARKER, NOTICE, byte_count, compact, prepare, publish, report_parts
+from scripts.report_delivery import LIMIT, MARKER, NOTICE, byte_count, prepare, publish, report_parts
 
 
 class TestReportDelivery(unittest.TestCase):
@@ -10,21 +10,18 @@ class TestReportDelivery(unittest.TestCase):
         report = "- [owner/repo](https://github.com/owner/repo): v1 → v2\n"
         self.assertEqual(report_parts(report), (report, []))
 
-    def test_compaction_preserves_links_and_comparisons(self):
+    def test_links_are_never_compacted(self):
         line = "- [long-owner/long-repository](https://github.com/long-owner/long-repository): v1 → v2\n"
-        report = line * 850
-        self.assertGreater(byte_count(report), LIMIT)
-        body, comments = report_parts(report)
-        self.assertLessEqual(byte_count(body), LIMIT)
-        self.assertEqual(comments, [])
-        self.assertEqual(body.count("<https://github.com/long-owner/long-repository>"), 850)
-        self.assertEqual(body.count("v1 → v2"), 850)
-        self.assertEqual(compact("[display](https://github.com/owner/repo)"),
-                         "[display](https://github.com/owner/repo)")
+        body, comments = report_parts("## Overview\n<!-- weekly-report-comment: Metadata changes -->\n" + line * 850)
+        self.assertIn("Metadata changes", body)
+        self.assertTrue(comments)
+        self.assertEqual(sum(p.count(line) for p in comments), 850)
+        self.assertNotIn("<https://github.com/", "".join([body, *comments]))
+        self.assertTrue(all(byte_count(p) <= LIMIT for p in [body, *comments]))
 
     def test_overflow_keeps_every_comparison_and_utf8_bound(self):
         rows = [f"- entry-{i:04}: before → after 🚀\n" for i in range(4000)]
-        report = "## Release digest\n\n<details>\n<summary>Other latest-release changes (4000)</summary>\n\n" + "".join(rows) + "\n</details>\n"
+        report = "## Release digest\n\n<!-- weekly-report-comment: Other latest-release changes (4000) -->\n" + "".join(rows)
         body, comments = report_parts(report)
         self.assertGreater(len(comments), 1)
         self.assertIn(NOTICE, body)
@@ -36,12 +33,26 @@ class TestReportDelivery(unittest.TestCase):
             self.assertEqual(sum(p.count(row) for p in all_parts), 1)
         for index, comment in enumerate(comments, 1):
             self.assertTrue(comment.startswith(MARKER))
-            self.assertIn(f"continuation {index}/{len(comments)}", comment)
+            self.assertIn(f"part {index}/{len(comments)}", comment)
 
     def test_indented_description_comparison_stays_together(self):
         record = "- owner/repo\n  - **Before:** " + "a" * 200 + "\n  - **After:** " + "b" * 200 + "\n"
         body, comments = report_parts(record * 10, limit=900)
         self.assertEqual(sum(p.count(record) for p in [body, *comments]), 10)
+
+    def test_small_semantic_sections_still_follow_body(self):
+        body, comments = report_parts("## Overview\n<!-- weekly-report-comment: Metadata changes -->\n- one\n<!-- weekly-report-comment: Other latest-release changes -->\n- two\n")
+        self.assertIn("Metadata changes", body)
+        self.assertIn("Other latest-release changes", body)
+        self.assertNotIn("- one", body)
+        self.assertEqual(len(comments), 2)
+        self.assertIn("- one", comments[0])
+        self.assertIn("- two", comments[1])
+        self.assertNotIn("weekly-report-comment:", "".join(comments))
+
+    def test_oversized_record_fails_explicitly(self):
+        with self.assertRaisesRegex(ValueError, "One report entry"):
+            report_parts("## Overview\n<!-- weekly-report-comment: Metadata changes -->\n- " + "🚀" * 300, limit=900)
 
     def test_prepare_and_publish_update_remove_only_marked_comments(self):
         calls = []

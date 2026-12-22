@@ -1,4 +1,4 @@
-"""Fit weekly report comparisons into a PR body and, only if needed, comments."""
+"""Deliver the weekly report as a focused PR body and titled comments."""
 
 import argparse
 import re
@@ -7,72 +7,88 @@ from pathlib import Path
 
 LIMIT = 60_000
 MARKER = "<!-- weekly-repo-report-continuation -->"
-# Only shorten links whose label is exactly the repository path. Preserve
-# arbitrary links, release tags, descriptions and all before/after values.
-REPO_LINK = re.compile(r"\[([A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+)\]\(https://github\.com/\1\)")
-NOTICE = "\n\n_Additional comparisons continue in the numbered automated PR comments below._\n"
+DIRECTIVE = re.compile(r"^<!-- weekly-report-comment: ([^\n]+) -->$", re.MULTILINE)
+NOTICE = "\n\n_Additional comparisons continue in the automated PR comments below._\n"
 
 
 def byte_count(value):
     return len(value.encode("utf-8"))
 
 
-def compact(report):
-    return REPO_LINK.sub(r"<https://github.com/\1>", report)
-
-
-def report_parts(report, limit=LIMIT):
-    """Return the PR body and ordered continuation comment bodies."""
-    if byte_count(report) <= limit:
-        return report, []
-    report = compact(report)
-    if byte_count(report) <= limit:
-        return report, []
-
-    # A details block cannot span comments. Uncollapse the generated release
-    # section in this fallback, preserving its heading and every entry.
-    report = re.sub(
-        r"(?m)^<details>\n<summary>(Other latest-release changes \(\d+\))</summary>\n",
-        r"**\1**\n", report,
-    )
-    report = re.sub(r"(?m)^</details>\n", "", report)
-
-    # Keep each top-level bullet and its indented before/after lines together.
-    # A heading is kept with the first following entry when possible.
-    records = []
+def records(text):
+    """Keep a bullet and its indented comparisons together; retain headings."""
     current = ""
-    for line in report.splitlines(keepends=True):
-        if line.startswith(("- ", "#", "**")) and current:
-            records.append(current)
+    for line in text.splitlines(keepends=True):
+        if line.startswith(("- ", "##", "**")) and current:
+            yield current
             current = ""
         current += line
     if current:
-        records.append(current)
+        yield current
 
-    # Reserve space for the notice and numbered comment headers, including
-    # UTF-8 overhead. A single generated entry should be much smaller.
-    budget = limit - max(byte_count(NOTICE), byte_count(MARKER) + 100)
-    if budget <= 0:
-        raise ValueError("Report limit too small for continuation headers")
-    chunks = []
-    chunk = ""
-    for record in records:
+
+def chunks(text, budget):
+    parts = []
+    current = ""
+    for record in records(text):
         if byte_count(record) > budget:
+            # Never silently truncate a comparison or generate malformed Markdown.
             raise ValueError("One report entry exceeds the continuation budget")
-        if chunk and byte_count(chunk + record) > budget:
-            chunks.append(chunk)
-            chunk = ""
-        chunk += record
-    if chunk:
-        chunks.append(chunk)
+        if current and byte_count(current + record) > budget:
+            parts.append(current)
+            current = ""
+        current += record
+    if current.strip():
+        parts.append(current)
+    return parts
 
-    if len(chunks) == 1:
-        return chunks[0], []
-    comments = [
-        f"{MARKER}\n## Weekly repository update — continuation {i}/{len(chunks)-1}\n\n{chunk}"
-        for i, chunk in enumerate(chunks[1:], 1)
-    ]
-    body = chunks[0] + NOTICE
+
+def report_parts(report, limit=LIMIT):
+    """Keep high-signal sections in the body; route named sections to comments."""
+    sections = DIRECTIVE.split(report)
+    primary = sections[0]
+    groups = [(sections[i], sections[i+1]) for i in range(1, len(sections), 2)]
+    groups = [(title, content) for title, content in groups if content.strip()]
+    if not groups and byte_count(primary) <= limit:
+        return primary, []
+
+    def group_parts(title, content):
+        # Include title, marker and conservative space for chunk numbering.
+        prefix = f"{MARKER}\n## {title}"
+        budget = limit - byte_count(prefix) - 48
+        if budget <= 0:
+            raise ValueError("Report limit too small for comment header")
+        pieces = chunks(content, budget)
+        return [
+            prefix + (f" (part {i}/{len(pieces)})" if len(pieces) > 1 else "") +
+            "\n\n" + piece.lstrip("\n")
+            for i, piece in enumerate(pieces, 1)
+        ]
+
+    def index(entries):
+        return NOTICE + "\n" + "".join(
+            f"- {title}" + (f" ({len(parts)} comments)" if len(parts) > 1 else "") + "\n"
+            for title, parts in entries
+        )
+
+    entries = [(title, group_parts(title, content)) for title, content in groups]
+    body = primary.rstrip() + index(entries)
+    if byte_count(body) > limit:
+        # Pathological weeks can also overflow the main sections. Keep the
+        # overview and as many whole primary records as fit, explicitly mark
+        # the rest as primary overflow, and deliver it before routine comments.
+        title = "Main report continuation"
+        reserve = byte_count(index(entries)) + byte_count(title) + 60
+        budget = limit - reserve
+        if budget <= 0:
+            raise ValueError("Comment index exceeds the configured limit")
+        pieces = chunks(primary, budget)
+        first = pieces[0] if pieces else ""
+        remainder = "".join(pieces[1:])
+        if remainder:
+            entries.insert(0, (title, group_parts(title, remainder)))
+        body = first.rstrip() + index(entries)
+    comments = [part for _, parts in entries for part in parts]
     if any(byte_count(part) > limit for part in [body, *comments]):
         raise ValueError("Report part exceeds the configured limit")
     return body, comments

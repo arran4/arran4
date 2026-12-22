@@ -100,6 +100,10 @@ while true; do
   sleep 1
 done
 
+# Both sources feed a public profile. Filter before any table or release work.
+jq '[.[] | select(.private == false and .visibility == "public")]' "$ALL" > "$ALL.tmp"
+mv "$ALL.tmp" "$ALL"
+
 FILTERED="$TMP_DIR/filtered.json"
 jq '[.[] | select(.fork == false and .archived == false)]' "$ALL" > "$FILTERED"
 
@@ -348,6 +352,9 @@ while true; do
   sleep 1
 done
 
+jq '[.[] | select(.private == false and .visibility == "public")]' "$ALL_STARRED" > "$ALL_STARRED.tmp"
+mv "$ALL_STARRED.tmp" "$ALL_STARRED"
+
 STARRED_RELEASES="$TMP_DIR/starred_releases.json"
 if [ -z "${GITHUB_TOKEN:-}" ]; then
   echo "Error: GITHUB_TOKEN is not set. Aborting to prevent wiping out release history." >&2
@@ -418,11 +425,5 @@ $0==end{skip=0;print;next}
 !skip{print}
 ' "$STARRED_TABLE" "$STARRED_MD" > "$STARRED_MD.tmp" && mv "$STARRED_MD.tmp" "$STARRED_MD"
 
-LANGUAGES_FILE="repo_languages.json"
-jq -s '
-  def get_name: .full_name // (if .owner.login? then .owner.login + "/" + .name else .name end);
-  [.[][] | select(get_name != null and .language != null)] | map({key: get_name, value: .language}) | from_entries
-' "$ALL" "$ALL_STARRED" > "$LANGUAGES_FILE"
-
-# Capture all public owned and starred repositories, even those filtered out of tables.
-python3 scripts/repo_state.py snapshot "$ALL" "$ALL_STARRED" repo_state.json
+# Keep volatile context out of the committed lifecycle snapshot.
+python3 scripts/repo_state.py snapshot "$ALL" "$ALL_STARRED" repo_state.json --metadata repo_metadata.json

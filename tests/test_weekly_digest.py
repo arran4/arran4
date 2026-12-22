@@ -34,10 +34,10 @@ def links(release, url):
     return release.split(' (')[0] if release else ''
 
 
-def render(*repos):
+def render(*repos, metadata=None):
     out = io.StringIO()
     render_report({r.key: r for r in repos}, {}, lambda r, languages: f'### {r.key}\nFull description',
-                  dates, links, lambda s: s, out=out)
+                  dates, links, lambda s: s, out=out, metadata=metadata)
     return out.getvalue()
 
 
@@ -49,21 +49,22 @@ class TestWeeklyDigest(unittest.TestCase):
         text = render(repo)
         self.assertIn('| Latest-release changes | 1 |', text)
         self.assertIn('Long-gap releases (100+ days)', text)
-        self.assertIn('`v1` → `v2` (+317d)', text)
+        self.assertIn('](' + repo.repo_url + '/releases/tag/v1) → [`v2`](' + repo.repo_url + '/releases/tag/v2) (+317d)', text)
+        self.assertIn('[compare](' + repo.repo_url + '/compare/v1...v2)', text)
         self.assertIn('Topics and tags (+added, −removed)', text)
         self.assertIn('+`new`, −`old`', text)
         self.assertNotIn('## Detailed Repository Changes', text)
         self.assertNotIn('Full description', text)
         self.assertIn('**Before:** old description', text)
         self.assertIn('**After:** new description', text)
-        self.assertTrue(text.rstrip().endswith('`v1` → `v2` (+317d)'))
+        self.assertLess(text.index('Long-gap releases'), text.index('weekly-report-comment: Metadata changes'))
 
     def test_new_star_has_description_and_release(self):
         star = Repo('example/star', star=True, added=True, desc='Useful tool',
                     release='v4 (2026-11-12)')
         text = render(star)
         self.assertIn('| New starred-table entries | 1 |', text)
-        self.assertIn('Useful tool; latest v4', text)
+        self.assertIn('Useful tool; latest [`v4`](https://github.com/example/star/releases/tag/v4)', text)
         self.assertIn('| Latest-release changes | 0 |', text)
 
     def test_all_release_comparisons_visible_without_truncation(self):
@@ -71,7 +72,7 @@ class TestWeeklyDigest(unittest.TestCase):
                       old_release='v1 (2026-11-01)') for i in range(20)]
         text = render(*repos)
         self.assertNotIn('more in the detailed records', text)
-        self.assertEqual(text.count('`v1` → `v2`'), 20)
+        self.assertEqual(text.count('(+13d)'), 20)
         self.assertEqual(text.count('- [example/r'), 20)
 
     def test_full_description_is_not_truncated(self):
@@ -81,6 +82,26 @@ class TestWeeklyDigest(unittest.TestCase):
         self.assertIn(old, text)
         self.assertIn(new, text)
         self.assertNotIn('…', text)
+
+    def test_live_context_and_encoded_release_tags(self):
+        repo = Repo("example/tag", release="release/v2 (2026-11-14)",
+                    old_release="release/v1 (2026-11-01)")
+        text = render(repo, metadata={repo.key: {
+            "language": "Go", "stargazers_count": 12345,
+            "homepage": "https://padloc.app", "description": "Live description"}})
+        self.assertIn("Go — ★ 12.3k — 🔗 [padloc.app](https://padloc.app) — Live description", text)
+        self.assertIn("/compare/release%2Fv1...release%2Fv2", text)
+        self.assertIn("Other latest-release changes — 8–29 days", text)
+
+    def test_removed_entry_keeps_old_table_context(self):
+        repo = Repo("example/gone", old_desc="Last known description", old_tags=("tool",))
+        repo.has_new = False
+        repo.old_homepage = "https://example.org"
+        text = render(repo)
+        self.assertIn("Last known description", text)
+        self.assertIn("Topics: tool", text)
+        self.assertIn("🔗 [example.org](https://example.org)", text)
+        self.assertNotIn("★ 0", text)
 
     def test_empty_change_set(self):
         self.assertIn('No tracked repository changes', render())

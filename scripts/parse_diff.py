@@ -5,6 +5,12 @@ from collections import defaultdict
 from datetime import datetime
 import json
 import os
+from urllib.parse import quote
+
+if __package__:
+    from .repo_metadata import load_metadata
+else:
+    from repo_metadata import load_metadata
 
 def escape_md(text):
     if not text: return ""
@@ -74,7 +80,7 @@ def parse_date(info_str):
 class Row:
     def __init__(self, line):
         self.line = line
-        parts = line.strip().split('|')
+        parts = re.split(r'(?<!\\)\|', line.strip())
         if len(parts) > 1 and parts[0].strip() == '':
             parts = parts[1:]
         if len(parts) > 0 and parts[-1].strip() == '':
@@ -351,7 +357,7 @@ def format_card(repo, languages):
 def get_release_link(release_str, repo_url):
     tag = parse_release_tag(release_str)
     if tag and repo_url and repo_url.startswith("https://github.com/"):
-        return f"[{tag}]({repo_url}/releases/tag/{tag})"
+        return f"[{tag}]({repo_url}/releases/tag/{quote(tag, safe='')})"
     return tag
 
 def main(input_stream=None):
@@ -365,6 +371,14 @@ def main(input_stream=None):
                 languages = json.load(f)
             except json.JSONDecodeError:
                 pass
+
+    metadata = load_metadata()
+    previous_state = os.environ.get("PREVIOUS_REPO_STATE")
+    if previous_state:
+        with open(previous_state, encoding="utf-8") as f:
+            for record in json.load(f).values():
+                if record.get("language"):
+                    languages.setdefault(record["name"], record["language"])
 
     files_changed = {}
     current_file = None
@@ -494,7 +508,7 @@ def main(input_stream=None):
     else:
         from weekly_digest import render_report
     render_report(repo_changes, languages, format_card, parse_date,
-                  get_release_link, escape_md, bold_difference)
+                  get_release_link, escape_md, bold_difference, metadata=metadata)
 
 
 if __name__ == '__main__':

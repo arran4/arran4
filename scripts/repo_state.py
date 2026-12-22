@@ -2,7 +2,13 @@
 
 import argparse
 import json
+import subprocess
 from pathlib import Path
+
+if __package__:
+    from .repo_metadata import public_metadata, load_metadata, context
+else:
+    from repo_metadata import public_metadata, load_metadata, context
 
 FIELDS = {
     "archived": "Archive status",
@@ -63,10 +69,38 @@ def display(value):
     return str(value).replace("\n", " ").replace("|", r"\|")
 
 
-def compare(previous, current):
+def historical_table_context(ref):
+    """Recover last-known static context from the previously published tables."""
+    if __package__:
+        from .parse_diff import Row
+    else:
+        from parse_diff import Row
+    records = {}
+    for path in ("README.md", "licenses.md", "starred.md"):
+        result = subprocess.run(["git", "show", f"{ref}:{path}"], text=True,
+                                capture_output=True)
+        if result.returncode:
+            continue
+        for line in result.stdout.splitlines():
+            if not line.startswith("| ["):
+                continue
+            row = Row(line)
+            if row.repo_url == f"https://github.com/{row.name}":
+                records[row.name] = {"description": row.desc, "homepage": row.homepage,
+                                     "topics": sorted(row.get_tags_set())}
+    return records
+
+
+def compare(previous, current, metadata=None, historical=None):
     changes = {}
 
     def add(category, line):
+        if metadata is not None:
+            record = current.get(key) or previous[key]
+            old_details = (historical or {}).get(record["name"], {})
+            details = context({**old_details, **record, **metadata.get(record["name"], {})}, tags=True)
+            if details:
+                line += " — " + details
         changes.setdefault(category, []).append(line)
 
     for key in sorted(previous.keys() | current.keys(),
@@ -102,12 +136,12 @@ def compare(previous, current):
     return changes
 
 
-def report(current, previous=None):
+def report(current, previous=None, metadata=None, historical=None):
     print("## Repository state changes\n")
     if previous is None:
         print("Initial public repository-state baseline; prior lifecycle changes cannot be reconstructed.")
         return
-    changes = compare(previous, current)
+    changes = compare(previous, current, metadata, historical)
     if not changes:
         print("No repository state changes detected.")
         return
@@ -131,14 +165,24 @@ def main():
     build.add_argument("owned")
     build.add_argument("starred")
     build.add_argument("output")
+    build.add_argument("--metadata")
     digest = sub.add_parser("report")
     digest.add_argument("current")
     digest.add_argument("previous", nargs="?")
+    digest.add_argument("--metadata")
+    digest.add_argument("--previous-ref")
     args = parser.parse_args()
     if args.command == "snapshot":
-        save_snapshot(snapshot(load(args.owned), load(args.starred)), args.output)
+        owned, starred = load(args.owned), load(args.starred)
+        save_snapshot(snapshot(owned, starred), args.output)
+        if args.metadata:
+            Path(args.metadata).write_text(json.dumps(public_metadata(owned, starred),
+                                                       ensure_ascii=False, sort_keys=True),
+                                            encoding="utf-8")
     else:
-        report(load(args.current), load(args.previous) if args.previous else None)
+        report(load(args.current), load(args.previous) if args.previous else None,
+               load_metadata(args.metadata) if args.metadata else None,
+               historical_table_context(args.previous_ref) if args.previous_ref else None)
 
 
 if __name__ == "__main__":

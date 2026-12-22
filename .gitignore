@@ -2,3 +2,4 @@ pr-body.md
 __pycache__/
 *.py[cod]
 repo_languages.json
+repo_metadata.json

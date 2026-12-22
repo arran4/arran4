@@ -53,6 +53,16 @@ class TestRepoState(unittest.TestCase):
         changes = compare(snapshot([], [repo()]), {})
         self.assertEqual(set(changes), {"No longer observed"})
 
+    def test_lifecycle_includes_current_and_last_known_context(self):
+        old = snapshot([repo()], [])
+        new = snapshot([repo(archived=True)], [])
+        meta = {"example/repo": {"stargazers_count": 500, "description": "Public project"}}
+        self.assertIn("★ 500 — Public project", compare(old, new, meta)["Archived"][0])
+        historical = {"example/repo": {"description": "Previously published description"}}
+        line = compare(old, {}, {}, historical)["No longer observed"][0]
+        self.assertIn("Go — Previously published description", line)
+        self.assertNotIn("★ 0", line)
+
     def test_membership_change_while_still_observed(self):
         self.assertEqual(set(compare(snapshot([repo()], [repo()]),
                                      snapshot([repo()], []))),

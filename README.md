@@ -60,27 +60,33 @@ Have questions or feedback? [Open an issue](https://github.com/arran4/arran4/iss
 |---|---|---|
 | [arran4/mvcommon](https://github.com/arran4/mvcommon) | Tool for moving files into a folder where they have a common prefix | cli, mv, smart-tools |
 | [arran4/personal-splitwise-helper-scripts](https://github.com/arran4/personal-splitwise-helper-scripts) | Splitwise TUI and CLI interface | cli, helper, splitwise, tui |
-| [arran4/pimtrace](https://github.com/arran4/pimtrace) | A CLI tool for preforming queries on ical, maildir, mbox and csv files | cli, csv, ical, query, utility |
+| [arran4/pimtrace](https://github.com/arran4/pimtrace) [🔗](https://arran4.github.io/pimtrace/) | A CLI tool for preforming queries on ical, maildir, mbox and csv files | cli, csv, ical, query, utility |
 
 ### cli + developer-tools + go + linux
 | Repository | Description | Tags |
 |---|---|---|
 | [arran4/vifstab](https://github.com/arran4/vifstab) [🔗](https://arran4.github.io/vifstab/) | A Linux fstab verifier, linter and visudo-inspired editor with filesystem compatibility checks, configuration validation and versioned backups. | cli + developer-tools + go + linux, command-line-tool, configuration-management, filesystems, fstab, linter, mount, rcs, sysadmin, system-administration, systemd, validation |
 
+### cli + developer-tools + go + terminal
+| Repository | Description | Tags |
+|---|---|---|
+| [arran4/rdpm](https://github.com/arran4/rdpm) | Keyboard-first terminal launcher for Git development projects, Podman, Docker and coding agents. | cli + developer-tools + go + terminal, codex, docker, git, podman, tui |
+
 ### cli + experiment + go + library
 | Repository | Description | Tags |
 |---|---|---|
 | [arran4/md2png](https://github.com/arran4/md2png) [🔗](https://pkg.go.dev/github.com/arran4/md2png) | Very basic generated md2png  | cli + experiment + go + library, converter, dependency-free, markdown, md2png, png |
 
-### cli + for-fun + generated + generator + go
+### cli + for-fun + go
 | Repository | Description | Tags |
 |---|---|---|
-| [arran4/rotatingcircles](https://github.com/arran4/rotatingcircles) | Generates an optical illusion: Rotating circles | cli + for-fun + generated + generator + go, amesuement, animated, gif, optical-illusion |
+| [arran4/rotatingcircles](https://github.com/arran4/rotatingcircles) | Generates an optical illusion: Rotating circles | cli + for-fun + go, amesuement, animated, generated, generator, gif, optical-illusion |
+| [arran4/sentencestats](https://github.com/arran4/sentencestats) | Tools to plot character usage in sentences | cli + for-fun + go, character-counter, chart, joke, meme, plotter |
 
-### cli + game + generator + go + image + library + utility
+### cli + generator + go + image + library + utility
 | Repository | Description | Tags |
 |---|---|---|
-| [arran4/go-pattern](https://github.com/arran4/go-pattern) [🔗](https://pkg.go.dev/github.com/arran4/go-pattern) | image.Image patterns | cli + game + generator + go + image + library + utility, designer, image-interface, pattern, patterns, prebuilt, showcase |
+| [arran4/go-pattern](https://github.com/arran4/go-pattern) [🔗](https://pkg.go.dev/github.com/arran4/go-pattern) | image.Image patterns | cli + generator + go + image + library + utility, designer, game, image-interface, pattern, patterns, prebuilt, showcase |
 
 ### cli + go
 | Repository | Description | Tags |
@@ -93,19 +99,18 @@ Have questions or feedback? [Open an issue](https://github.com/arran4/arran4/iss
 | [arran4/mostcomm](https://github.com/arran4/mostcomm) | A cli utility for finding the most common and sorting by length, lines-sets in a text file | cli + go, common, common-lines, diff, merge, multiple |
 | [arran4/move-dups-script](https://github.com/arran4/move-dups-script) | Simple program to move dups nothing really interesting - Once off go project which could have been a shell script | cli + go, golang-cli, shell-script-as-go |
 | [arran4/rntocase](https://github.com/arran4/rntocase) | Some utilities to rename files, to upper, lower, title, camel, kebab, darwin case and many more | cli + go, case-changer, filename, filename-case-changer, golibrary |
-| [arran4/sentencestats](https://github.com/arran4/sentencestats) | Tools to plot character usage in sentences | cli + go, character-counter, chart, for-fun, joke, meme, plotter |
 | [arran4/trace-redirects](https://github.com/arran4/trace-redirects) | Very simple cli tool for tracing redirects on a site - nothing you couldn't do with curl | cli + go, curl, curl-like, debug, http-redirect, http-redirect-tracing, redirect, single-purpose-cli-app, tracing |
 
-### cli + go + library + test
+### cli + go + library + terminal + test
 | Repository | Description | Tags |
 |---|---|---|
-| [arran4/golang-diff](https://github.com/arran4/golang-diff) [🔗](https://pkg.go.dev/github.com/arran4/golang-diff) | Go library and CLI for side-by-side, character-level text diffs, recursive directory comparisons, and patching. | cli + go + library + test, comparison, diff, terminal, text-diff |
+| [arran4/golang-diff](https://github.com/arran4/golang-diff) [🔗](https://pkg.go.dev/github.com/arran4/golang-diff) | Go library and CLI for side-by-side, character-level text diffs, recursive directory comparisons, and patching. | cli + go + library + terminal + test, comparison, diff, text-diff |
 
 ### cli + go + library + utility
 | Repository | Description | Tags |
 |---|---|---|
 | [arran4/go-evaluator](https://github.com/arran4/go-evaluator) [🔗](https://pkg.go.dev/github.com/arran4/go-evaluator) | A simple evaluation markup with a simple parser too.  | cli + go + library + utility, eval, evaluation-language, golib, simple |
-| [arran4/lookup](https://github.com/arran4/lookup) [🔗](https://pkg.go.dev/github.com/arran4/lookup) | A golang structure based element lookup library | cli + go + library + utility, jsonpath, lookup |
+| [arran4/lookup](https://github.com/arran4/lookup) [🔗](https://arran4.github.io/lookup/) | A golang structure based element lookup library | cli + go + library + utility, jsonpath, lookup |
 | [arran4/strings2](https://github.com/arran4/strings2) [🔗](https://pkg.go.dev/github.com/arran4/strings2) | Some golang string helper functions focused around case transformation but other things in the future. | cli + go + library + utility, camel-case, case, converter, flexible, kebab-case, snake-case, string-case, string-converter, strings |
 | [arran4/txtar](https://github.com/arran4/txtar) [🔗](https://pkg.go.dev/github.com/arran4/txtar) | txtar enhanced and with a cli tool | cli + go + library + utility, archive, cli-application, txtar |
 
@@ -135,11 +140,11 @@ Have questions or feedback? [Open an issue](https://github.com/arran4/arran4/iss
 | [arran4/dart_unix_single_instance](https://github.com/arran4/dart_unix_single_instance) [🔗](https://pub.dev/packages/unix_single_instance) | A library which uses unix sockets to ensure a single instance | dart + flutter + library, single-instance, unix |
 | [arran4/flutter_nodelistview](https://github.com/arran4/flutter_nodelistview) | Flutter widget for bidirectional infinite scrolling over doubly linked nodes with dynamic sizing and viewport controls. | dart + flutter + library, flutter-widget, infinite-scroll, linked-list, listview |
 
-### datastore + go + google-app-engine + library
+### datastore + go + library
 | Repository | Description | Tags |
 |---|---|---|
-| [arran4/datastoreutils](https://github.com/arran4/datastoreutils) [🔗](https://pkg.go.dev/github.com/arran4/datastoreutils) | Basic google cloud datastore helpers | datastore + go + google-app-engine + library, google-datastore |
-| [arran4/dsquery](https://github.com/arran4/dsquery) [🔗](https://pkg.go.dev/github.com/arran4/dsquery) | A google datastore query aggregator and compiler with some minor enhancements | datastore + go + google-app-engine + library |
+| [arran4/datastoreutils](https://github.com/arran4/datastoreutils) [🔗](https://pkg.go.dev/github.com/arran4/datastoreutils) | Basic google cloud datastore helpers | datastore + go + library, google-app-engine, google-datastore |
+| [arran4/dsquery](https://github.com/arran4/dsquery) [🔗](https://pkg.go.dev/github.com/arran4/dsquery) | A google datastore query aggregator and compiler with some minor enhancements | datastore + go + library, google-app-engine |
 
 ### developer-tools + ebuild + gentoo + linux + overlay + portage
 | Repository | Description | Tags |
@@ -166,10 +171,10 @@ Have questions or feedback? [Open an issue](https://github.com/arran4/arran4/iss
 |---|---|---|
 | [arran4/gentoo-overlay-publisher-smoke-overlay](https://github.com/arran4/gentoo-overlay-publisher-smoke-overlay) | Dedicated disposable Gentoo overlay for end-to-end testing of Gentoo Overlay Publisher: ebuild and metadata reconciliation, Manifest generation, GitHub pull-request publication, and Portage installation. Not for production use. | ebuild + gentoo + overlay + portage, gentoo-linux, integration-testing, overlay-publisher, smoke-testing |
 
-### experiment + for-fun + generated + generator + go + test
+### experiment + for-fun + generator + go + test
 | Repository | Description | Tags |
 |---|---|---|
-| [arran4/matchStickProblem](https://github.com/arran4/matchStickProblem) | Generates an image of solving the "match stick problem" (move a match stick) for amusement | experiment + for-fun + generated + generator + go + test, match-stick |
+| [arran4/matchStickProblem](https://github.com/arran4/matchStickProblem) | Generates an image of solving the "match stick problem" (move a match stick) for amusement | experiment + for-fun + generator + go + test, generated, match-stick |
 
 ### experiment + for-fun + generator + image + test
 | Repository | Description | Tags |
@@ -194,16 +199,16 @@ Have questions or feedback? [Open an issue](https://github.com/arran4/arran4/iss
 |---|---|---|
 | [arran4/phonenumber](https://github.com/arran4/phonenumber) | A generator for the nokia phone keyboard meme | for-fun + generator + go, meme, nokia, nokia-keyboard, phone, phonenumber |
 
-### game + generated + test
-| Repository | Description | Tags |
-|---|---|---|
-| [arran4/gorillas-react](https://github.com/arran4/gorillas-react) [🔗](https://ai.studio/apps/drive/1BOLZ6UAK9YYH8kl5eU8Ihn6J-fxugrk0) | Generated gorillas in react | game + generated + test, ai, react |
-
 ### gentoo
 | Repository | Description | Tags |
 |---|---|---|
 | [arran4/arrans_overlay](https://github.com/arran4/arrans_overlay) [🔗](https://arran4.github.io/arrans_overlay/) | Arrans Gentoo Overlay | gentoo, overlay |
 | [arran4/gentoo-packages](https://github.com/arran4/gentoo-packages) [🔗](https://arran4.github.io/gentoo-packages/) | Gentoo packages | gentoo, generated-sites, gentoo-packages |
+
+### gentoo + github-actions + go + package-manager + packaging
+| Repository | Description | Tags |
+|---|---|---|
+| [arran4/pull-packager](https://github.com/arran4/pull-packager) [🔗](https://arran4.github.io/pull-packager/) | Generate and distribute package definitions from GitHub Releases using producer and receiver GitHub Actions. | gentoo + github-actions + go + package-manager + packaging, archlinux, flatpak, homebrew, nix, scoop, winget |
 
 ### github + kde + ui
 | Repository | Description | Tags |
@@ -232,22 +237,22 @@ Have questions or feedback? [Open an issue](https://github.com/arran4/arran4/iss
 | [arran4/gogenconf](https://github.com/arran4/gogenconf) [🔗](https://arran4.github.io/gogenconf/) | Versioned declarative configuration language and schema system with generated strongly typed Go bindings. | go, code-generation, config, configuration, schema |
 | [arran4/gorillamuxlogic](https://github.com/arran4/gorillamuxlogic) | Some very simple gorilla mux logic for `mux.MatcherFunc` | go, gorilla, gorilla-mux, http, web |
 | [arran4/goxresources](https://github.com/arran4/goxresources) | go parser for xresource files  | go, dotfiles, xresources |
+| [arran4/records](https://github.com/arran4/records) [🔗](https://arran4.github.io/records/) | Self-hosted, agent-first receipt, expense, inventory and warranty management with MCP integration. | go, docker, expense-management, expense-sharing, inventory-management, mcp, receipts, self-hosted, sqlite |
 
 ### go + image
 | Repository | Description | Tags |
 |---|---|---|
 | [arran4/golang-rpg-textbox](https://github.com/arran4/golang-rpg-textbox) [🔗](https://pkg.go.dev/github.com/arran4/golang-rpg-textbox#section-readme) | Golang image library to Renders a RPG style text box with word wrapped text of your choosing | go + image, game, rpg, rpg-game |
-| [arran4/golang-wordwrap](https://github.com/arran4/golang-wordwrap) [🔗](https://pkg.go.dev/github.com/arran4/golang-wordwrap) | Wordwrap library for golang images. | go + image, wordwrap |
+| [arran4/golang-wordwrap](https://github.com/arran4/golang-wordwrap) [🔗](https://arran4.github.io/golang-wordwrap/) | Wordwrap library for golang images. | go + image, wordwrap |
 
 ### go + library
 | Repository | Description | Tags |
 |---|---|---|
-| [arran4/gaelogger](https://github.com/arran4/gaelogger) [🔗](https://pkg.go.dev/github.com/arran4/gaelogger) | Another google apps engine go logger this one is for the new go111+ world.. | go + library, google-app-engine, google-app-engine-logger, logger-abstraction |
 | [arran4/go-be-lazy](https://github.com/arran4/go-be-lazy) [🔗](https://pkg.go.dev/github.com/arran4/go-be-lazy) | Varidct based behavoural lazy evaluation | go + library, lazy, lazy-eval, lazy-evaluation |
 | [arran4/go-consume](https://github.com/arran4/go-consume) | String and slice consumption librareis | go + library, parser, parsing, string, tokenizer |
 | [arran4/go-dynamic-content](https://github.com/arran4/go-dynamic-content) | Lazy or weak content retrievers (stream, file, http, etc) | go + library, file-mapped-content, weak-pointer |
 | [arran4/go-objectutils](https://github.com/arran4/go-objectutils) [🔗](https://pkg.go.dev/github.com/arran4/go-objectutils) | Go objectutils for go.  | go + library, type-converstion |
-| [arran4/golang-frame](https://github.com/arran4/golang-frame) [🔗](https://pkg.go.dev/github.com/arran4/golang-frame) | A simple golang image frame drawing library (Draws a frame around something.) | go + library, image |
+| [arran4/golang-frame](https://github.com/arran4/golang-frame) [🔗](https://arran4.github.io/golang-frame/) | A simple golang image frame drawing library (Draws a frame around something.) | go + library, image |
 | [arran4/golang-ical](https://github.com/arran4/golang-ical) | A  ICS / ICal parser and serialiser for Golang. | go + library, ical, ics |
 | [arran4/golang-rcs](https://github.com/arran4/golang-rcs) [🔗](https://pkg.go.dev/github.com/arran4/golang-rcs) | golang rcs parser / generator, and utilities | go + library, rcs, vcs |
 | [arran4/spacemap](https://github.com/arran4/spacemap) [🔗](https://pkg.go.dev/github.com/arran4/spacemap) | 2d space mapper, using a couple different algorithms with an interchangable interface | go + library, image-mapper, location, location-lookup, space-mapping |
@@ -282,23 +287,41 @@ Have questions or feedback? [Open an issue](https://github.com/arran4/arran4/iss
 | Repository | Description | Tags |
 |---|---|---|
 | [arran4/dartobjectutils](https://github.com/arran4/dartobjectutils) [🔗](https://pub.dev/packages/dartobjectutils) | Dart Constructor Type Enforcement / Conversion | library, dart, object-construction-utils, object-verification |
-| [arran4/tsobjectutils](https://github.com/arran4/tsobjectutils) [🔗](https://www.npmjs.com/package/@arran4/tsobjectutils) | Some typescript objects I use in a couple repos | library, json-deserialization, npm, npm-package, ts-library, ts-objects, tslang, tslibrary, typescript |
+| [arran4/tsobjectutils](https://github.com/arran4/tsobjectutils) [🔗](https://arran4.github.io/tsobjectutils/) | Some typescript objects I use in a couple repos | library, json-deserialization, npm, npm-package, ts-library, ts-objects, tslang, tslibrary, typescript |
+
+### package-manager + packaging + pull-packager + windows
+| Repository | Description | Tags |
+|---|---|---|
+| [arran4/scoop-bucket](https://github.com/arran4/scoop-bucket) [🔗](https://arran4.github.io/scoop-bucket/) | Scoop bucket for Arran's Windows applications. | package-manager + packaging + pull-packager + windows, scoop, scoop-bucket |
+| [arran4/winget-pkgs](https://github.com/arran4/winget-pkgs) [🔗](https://arran4.github.io/winget-pkgs/) | WinGet package manifests for Arran's Windows applications. | package-manager + packaging + pull-packager + windows, winget |
+
+### packaging + pull-packager
+| Repository | Description | Tags |
+|---|---|---|
+| [arran4/arch-packages](https://github.com/arran4/arch-packages) [🔗](https://arran4.github.io/arch-packages/) | Arch Linux package definitions for Arran's applications. | packaging + pull-packager, archlinux, aur, pacman, pkgbuild |
+| [arran4/chocolatey-packages](https://github.com/arran4/chocolatey-packages) [🔗](https://arran4.github.io/chocolatey-packages/) | Chocolatey package definitions for Arran's Windows applications. | packaging + pull-packager, chocolatey, nuget, windows |
+| [arran4/flatpak-repo](https://github.com/arran4/flatpak-repo) [🔗](https://arran4.github.io/flatpak-repo/) | Flatpak application distribution and repository configuration. | packaging + pull-packager, desktop, flatpak, linux, ostree |
+| [arran4/homebrew-tap](https://github.com/arran4/homebrew-tap) [🔗](https://arran4.github.io/homebrew-tap/) | Homebrew formulas and casks for Arran's applications. | packaging + pull-packager, cask, formula, homebrew, homebrew-tap, tap |
+| [arran4/nix-packages](https://github.com/arran4/nix-packages) [🔗](https://arran4.github.io/nix-packages/) | Nix package expressions for Arran's applications. | packaging + pull-packager, nix, nix-packages, nixos |
 
 ### Unmatched
 | Repository | Description | Tags |
 |---|---|---|
+| [arran4/arch-site-action](https://github.com/arran4/arch-site-action) [🔗](https://arran4.github.io/arch-site-action/) | Generate searchable Arch Linux package catalogue websites. |  |
 | [arran4/arran4](https://github.com/arran4/arran4) [🔗](https://arran4.github.io/) | GitHub profile README and automatically maintained project index. | github, github-profile, github-profile-readme |
+| [arran4/chocolatey-site-action](https://github.com/arran4/chocolatey-site-action) [🔗](https://arran4.github.io/chocolatey-site-action/) | Generate searchable Chocolatey package catalogue websites. |  |
 | [arran4/dart-udt](https://github.com/arran4/dart-udt) [🔗](https://pub.dev/packages/dart_udt) | AI port of UDT library from source forge to Dart | dart, udt |
 | [arran4/dotfiles](https://github.com/arran4/dotfiles) | Just a collection of dotfiles managed by Chezmoi | chezmoi, dotfiles |
 | [arran4/git-tag-inc-action](https://github.com/arran4/git-tag-inc-action) [🔗](https://github.com/arran4/git-tag-inc) | An action for incrementing semantic git tags | git-tag-inc, github-actions, semantic-tagging, semantic-versions, tag-manager |
-| [arran4/homebrew-tap](https://github.com/arran4/homebrew-tap) | My homebrew tap semiautomated.. maybe? | homebrew, homebrew-tap, tap |
+| [arran4/homebrew-site-action](https://github.com/arran4/homebrew-site-action) [🔗](https://arran4.github.io/homebrew-tap/) | Generate searchable Homebrew tap catalogue websites. |  |
 | [arran4/idea-txtar-support-plugin](https://github.com/arran4/idea-txtar-support-plugin) [🔗](https://plugins.jetbrains.com/plugin/30286-txtar-file-support) | Jetbrains Idea txtar support plugin | idea, java, jetbrains, plugin, txtar |
 | [arran4/kmail-eselect-news](https://github.com/arran4/kmail-eselect-news) |  |  |
 | [arran4/kmail-object-storage-receive](https://github.com/arran4/kmail-object-storage-receive) |  |  |
 | [arran4/lxa](https://github.com/arran4/lxa) | ls with extended attributes | fs-attr, linux, ls, xattr, xdp |
+| [arran4/nix-site-action](https://github.com/arran4/nix-site-action) |  |  |
 | [arran4/pocketchip-apt-rescue](https://github.com/arran4/pocketchip-apt-rescue) | Pocketchip original firmware re-routing proxy for debian upgrades | chip, debian, frimware-update, pocketchpi |
 | [arran4/resume](https://github.com/arran4/resume) | Arrans Resume | cv, resume, typst |
-| [arran4/scoop-bucket](https://github.com/arran4/scoop-bucket) | Scoop bucket | scoop-bucket |
+| [arran4/scoop-site-action](https://github.com/arran4/scoop-site-action) [🔗](https://arran4.github.io/scoop-bucket/) | Generate searchable Scoop bucket catalogue websites. |  |
 | [arran4/test3](https://github.com/arran4/test3) |  |  |
 | [arran4/tex_recipes_template](https://github.com/arran4/tex_recipes_template) | A very simple tex engine for recipes helpful for an AI world | recipes, template, tex |
 | [arran4/vim-barcode-sheet](https://github.com/arran4/vim-barcode-sheet) [🔗](https://arran4.github.io/barcode-cheatsheets) | Vim Barcodes Cheat Sheet to help with vim  | cheatsheet, vim |

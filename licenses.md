@@ -15,7 +15,7 @@ List of repositories and their licenses.
 | [arran4/abc-kohler-report-rss](https://github.com/arran4/abc-kohler-report-rss) [🔗](https://arran4.github.io/abc-kohler-report-rss/) | RSS generator for ABC's Kohler Report | AGPL-3.0 | abc + rss, abc-news |
 | [arran4/arch-site-action](https://github.com/arran4/arch-site-action) [🔗](https://arran4.github.io/arch-site-action/) | Generate searchable Arch Linux package catalogue websites. | AGPL-3.0 |  |
 | [arran4/chocolatey-site-action](https://github.com/arran4/chocolatey-site-action) [🔗](https://arran4.github.io/chocolatey-site-action/) | Generate searchable Chocolatey package catalogue websites. | AGPL-3.0 |  |
-| [arran4/flutter_google_datastore](https://github.com/arran4/flutter_google_datastore) | Google Datastore and Datastore emulator client for "easy" modification of values | AGPL-3.0 | dart + datastore + flutter + utility, google |
+| [arran4/flutter_google_datastore](https://github.com/arran4/flutter_google_datastore) | Google Datastore and Datastore emulator client for "easy" modification of values | AGPL-3.0 | flutter + utility, dart, datastore, google |
 | [arran4/goa4web](https://github.com/arran4/goa4web) | My everything website (server) from 2005 ported from C to GO. Ready for news, forums, link sharing, image sharing and more | AGPL-3.0 | go, cms, forum, image-sharing, link-sharing, news, personal, server, sql, webserver, website |
 | [arran4/gobookmarks](https://github.com/arran4/gobookmarks) | Landing page for when you open browsers / live bookmarks in go. | AGPL-3.0 | go, bookmarks, github, github-api, home-page, homepage, live-bookmarks, start-page, startpage, web |
 | [arran4/homebrew-site-action](https://github.com/arran4/homebrew-site-action) [🔗](https://arran4.github.io/homebrew-tap/) | Generate searchable Homebrew tap catalogue websites. | AGPL-3.0 |  |
@@ -24,6 +24,7 @@ List of repositories and their licenses.
 | [arran4/scoop-site-action](https://github.com/arran4/scoop-site-action) [🔗](https://arran4.github.io/scoop-bucket/) | Generate searchable Scoop bucket catalogue websites. | AGPL-3.0 |  |
 | [arran4/shineyshot](https://github.com/arran4/shineyshot) | A simple screenshotting tool with several user modes | AGPL-3.0 | cli + go + linux + ui + utility, annotation, hyprland, screencap, screendump, screenshot, wayland, x11 |
 | [arran4/stalwart-sieve-test-action](https://github.com/arran4/stalwart-sieve-test-action) [🔗](https://arran4.github.io/stalwart-sieve-test-action/) | Test Sieve mail filtering scripts against email fixtures using the Stalwart Sieve interpreter. | AGPL-3.0 | github-actions + test, email, mail-filtering, rust, sieve, sieve-rs, stalwart, unit-testing |
+| [arran4/wall](https://github.com/arran4/wall) |  | AGPL-3.0 |  |
 
 ### Apache-2.0
 | Repository | Description | License | Tags |
@@ -41,7 +42,7 @@ List of repositories and their licenses.
 | [arran4/arran4](https://github.com/arran4/arran4) [🔗](https://arran4.github.io/) | GitHub profile README and automatically maintained project index. | BSD-3-Clause | github, github-profile, github-profile-readme |
 | [arran4/dart-udt](https://github.com/arran4/dart-udt) [🔗](https://pub.dev/packages/dart_udt) | AI port of UDT library from source forge to Dart | BSD-3-Clause | dart, udt |
 | [arran4/dartobjectutils](https://github.com/arran4/dartobjectutils) [🔗](https://pub.dev/packages/dartobjectutils) | Dart Constructor Type Enforcement / Conversion | BSD-3-Clause | library, dart, object-construction-utils, object-verification |
-| [arran4/datastoreutils](https://github.com/arran4/datastoreutils) [🔗](https://pkg.go.dev/github.com/arran4/datastoreutils) | Basic google cloud datastore helpers | BSD-3-Clause | datastore + go + library, google-app-engine, google-datastore |
+| [arran4/datastoreutils](https://github.com/arran4/datastoreutils) [🔗](https://pkg.go.dev/github.com/arran4/datastoreutils) | Basic google cloud datastore helpers | BSD-3-Clause | go + library, datastore, google-app-engine, google-datastore |
 | [arran4/eightbyeight](https://github.com/arran4/eightbyeight) | golang based dithering experiments | BSD-3-Clause | cli + go + utility, dithering, experiment, graphics |
 | [arran4/fontlengths](https://github.com/arran4/fontlengths) | Font lengths tester by generating pngs of each font and sorting by length automatically | BSD-3-Clause | go, font-length, fonts, for-fun, png-generator |
 | [arran4/git-tag-inc](https://github.com/arran4/git-tag-inc) | Yet another semantic version incrementor and tagger for git  | BSD-3-Clause | cli + go + utility, git, git-tag, git-tags, semantic, semantic-versioning |
@@ -75,7 +76,7 @@ List of repositories and their licenses.
 | Repository | Description | License | Tags |
 |---|---|---|---|
 | [arran4/arrans_overlay_workflow_builder](https://github.com/arran4/arrans_overlay_workflow_builder) | A gentoo overlay ebuild workflow builder generator for -bin with a special purpose handler for .appimage binary files | GPL-2.0 | ebuild + generator + gentoo + github-actions + overlay, builder |
-| [arran4/g2](https://github.com/arran4/g2) [🔗](https://pkg.go.dev/github.com/arran4/g2) | g2 Gentoo Tools | GPL-2.0 | go, gentoo, gentoo-utils |
+| [arran4/g2](https://github.com/arran4/g2) [🔗](https://arran4.github.io/g2/) | g2 Gentoo Tools | GPL-2.0 | go, gentoo, gentoo-utils |
 | [arran4/g2-action](https://github.com/arran4/g2-action) | g2 github workflow action | GPL-2.0 | ci + gentoo + github-actions, g2, workflows |
 | [arran4/git-tag-inc-action](https://github.com/arran4/git-tag-inc-action) [🔗](https://github.com/arran4/git-tag-inc) | An action for incrementing semantic git tags | GPL-2.0 | git-tag-inc, github-actions, semantic-tagging, semantic-versions, tag-manager |
 
@@ -91,10 +92,9 @@ List of repositories and their licenses.
 | [arran4/kllamabooks](https://github.com/arran4/kllamabooks) | A KDE-styled QT application that interacts with local Ollama sessions and stores chat history locally via encrypted SQLite databases | GPL-3.0 | kde, ai, chat, client, ollama |
 | [arran4/klookup](https://github.com/arran4/klookup) [🔗](https://arran4.github.io/klookup/) | A KDE Plasma 6 lookup tool with extensible search providers, tabbed results, clipboard search and KRunner integration. | GPL-3.0 | kde + qt6, cpp, desktop-application, kde-plasma, kf6, krunner, linux, lookup, plugin-system, search, wikipedia |
 | [arran4/mvcommon](https://github.com/arran4/mvcommon) | Tool for moving files into a folder where they have a common prefix | GPL-3.0 | cli, mv, smart-tools |
-| [arran4/phonenumber](https://github.com/arran4/phonenumber) | A generator for the nokia phone keyboard meme | GPL-3.0 | for-fun + generator + go, meme, nokia, nokia-keyboard, phone, phonenumber |
 | [arran4/phpbb2-rss](https://github.com/arran4/phpbb2-rss) | Go CLI to convert phpBB2 forum topic listings into RSS feeds for scheduled publication. | GPL-3.0 | go + rss, phpbb, phpbb2 |
 | [arran4/rntocase](https://github.com/arran4/rntocase) | Some utilities to rename files, to upper, lower, title, camel, kebab, darwin case and many more | GPL-3.0 | cli + go, case-changer, filename, filename-case-changer, golibrary |
-| [arran4/send_to_linkwarden](https://github.com/arran4/send_to_linkwarden) [🔗](https://arran4.github.io/send_to_linkwarden/) | Mobile version of Linkwarden | GPL-3.0 | flutter, android, archiving, link, linkwarden, mobile, utility |
+| [arran4/send_to_linkwarden](https://github.com/arran4/send_to_linkwarden) [🔗](https://arran4.github.io/send_to_linkwarden/) | Mobile version of Linkwarden | GPL-3.0 | flutter + utility, android, archiving, link, linkwarden, mobile |
 | [arran4/whirlpool-forum-rss](https://github.com/arran4/whirlpool-forum-rss) [🔗](https://arran4.github.io/whirlpool-forum-rss/) | An RSS Generator for the Whirlpool.net.au forums | GPL-3.0 | rss, whirlpool, whirlpool-forums |
 
 ### MIT
@@ -106,7 +106,6 @@ List of repositories and their licenses.
 | [arran4/dart_unix_single_instance](https://github.com/arran4/dart_unix_single_instance) [🔗](https://pub.dev/packages/unix_single_instance) | A library which uses unix sockets to ensure a single instance | MIT | dart + flutter + library, single-instance, unix |
 | [arran4/directoryGrouperBySize](https://github.com/arran4/directoryGrouperBySize) | Tools that help you group directories to a paricular size range. (ie getting things to fit on dvds.) | MIT | cli + go + utility, directory-tools, helpers, tools |
 | [arran4/dotfiles](https://github.com/arran4/dotfiles) | Just a collection of dotfiles managed by Chezmoi | MIT | chezmoi, dotfiles |
-| [arran4/dsquery](https://github.com/arran4/dsquery) [🔗](https://pkg.go.dev/github.com/arran4/dsquery) | A google datastore query aggregator and compiler with some minor enhancements | MIT | datastore + go + library, google-app-engine |
 | [arran4/editorconfig-guesser](https://github.com/arran4/editorconfig-guesser) | Generates reasonable .editorconfig files for source files. | MIT | cli + go, detector, devtool, editorconfig, generator, generators |
 | [arran4/flutter_nodelistview](https://github.com/arran4/flutter_nodelistview) | Flutter widget for bidirectional infinite scrolling over doubly linked nodes with dynamic sizing and viewport controls. | MIT | dart + flutter + library, flutter-widget, infinite-scroll, linked-list, listview |
 | [arran4/gentoo-overlay-publisher](https://github.com/arran4/gentoo-overlay-publisher) [🔗](https://arran4.github.io/gentoo-overlay-publisher/) | Reusable Go library and GitHub Action for generating ebuilds and safely publishing Gentoo overlay updates. | MIT | ebuild + gentoo + github-actions + go + overlay + portage, gentoo-linux, package-management, release-automation |
@@ -169,10 +168,5 @@ List of repositories and their licenses.
 | [arran4/scoop-bucket](https://github.com/arran4/scoop-bucket) [🔗](https://arran4.github.io/scoop-bucket/) | Scoop bucket for Arran's Windows applications. |  | package-manager + packaging + pull-packager + windows, scoop, scoop-bucket |
 | [arran4/test3](https://github.com/arran4/test3) |  |  |  |
 | [arran4/winget-pkgs](https://github.com/arran4/winget-pkgs) [🔗](https://arran4.github.io/winget-pkgs/) | WinGet package manifests for Arran's Windows applications. |  | package-manager + packaging + pull-packager + windows, winget |
-
-### Unlicense
-| Repository | Description | License | Tags |
-|---|---|---|---|
-| [arran4/tex_recipes_template](https://github.com/arran4/tex_recipes_template) | A very simple tex engine for recipes helpful for an AI world | Unlicense | recipes, template, tex |
 
 <!--repos-end-->

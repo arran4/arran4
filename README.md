@@ -129,22 +129,11 @@ Have questions or feedback? [Open an issue](https://github.com/arran4/arran4/iss
 | [arran4/go-lojban-password-gen](https://github.com/arran4/go-lojban-password-gen) | Lojban password generator - Generate passwords that use lojban | cli + go + utility, binary, generator, lojban, password, password-generator |
 | [arran4/podcast-cdr-manager](https://github.com/arran4/podcast-cdr-manager) | CLI tool to help manage podcast subscriptions for burning to CDROMs / CDR / CDRW | cli + go + utility, iso, iso9660, podcasts |
 
-### dart + datastore + flutter + utility
-| Repository | Description | Tags |
-|---|---|---|
-| [arran4/flutter_google_datastore](https://github.com/arran4/flutter_google_datastore) | Google Datastore and Datastore emulator client for "easy" modification of values | dart + datastore + flutter + utility, google |
-
 ### dart + flutter + library
 | Repository | Description | Tags |
 |---|---|---|
 | [arran4/dart_unix_single_instance](https://github.com/arran4/dart_unix_single_instance) [🔗](https://pub.dev/packages/unix_single_instance) | A library which uses unix sockets to ensure a single instance | dart + flutter + library, single-instance, unix |
 | [arran4/flutter_nodelistview](https://github.com/arran4/flutter_nodelistview) | Flutter widget for bidirectional infinite scrolling over doubly linked nodes with dynamic sizing and viewport controls. | dart + flutter + library, flutter-widget, infinite-scroll, linked-list, listview |
-
-### datastore + go + library
-| Repository | Description | Tags |
-|---|---|---|
-| [arran4/datastoreutils](https://github.com/arran4/datastoreutils) [🔗](https://pkg.go.dev/github.com/arran4/datastoreutils) | Basic google cloud datastore helpers | datastore + go + library, google-app-engine, google-datastore |
-| [arran4/dsquery](https://github.com/arran4/dsquery) [🔗](https://pkg.go.dev/github.com/arran4/dsquery) | A google datastore query aggregator and compiler with some minor enhancements | datastore + go + library, google-app-engine |
 
 ### developer-tools + ebuild + gentoo + linux + overlay + portage
 | Repository | Description | Tags |
@@ -192,12 +181,12 @@ Have questions or feedback? [Open an issue](https://github.com/arran4/arran4/iss
 |---|---|---|
 | [arran4/lemmy_notify](https://github.com/arran4/lemmy_notify) | Lemmy Notification app - for desktop atm | flutter, desktop, lemmy |
 | [arran4/mlocate_explorer](https://github.com/arran4/mlocate_explorer) [🔗](https://arran4.github.io/mlocate_explorer/) | A basic mlocate db file explorer | flutter, db, explorer, gui, mlocate |
-| [arran4/send_to_linkwarden](https://github.com/arran4/send_to_linkwarden) [🔗](https://arran4.github.io/send_to_linkwarden/) | Mobile version of Linkwarden | flutter, android, archiving, link, linkwarden, mobile, utility |
 
-### for-fun + generator + go
+### flutter + utility
 | Repository | Description | Tags |
 |---|---|---|
-| [arran4/phonenumber](https://github.com/arran4/phonenumber) | A generator for the nokia phone keyboard meme | for-fun + generator + go, meme, nokia, nokia-keyboard, phone, phonenumber |
+| [arran4/flutter_google_datastore](https://github.com/arran4/flutter_google_datastore) | Google Datastore and Datastore emulator client for "easy" modification of values | flutter + utility, dart, datastore, google |
+| [arran4/send_to_linkwarden](https://github.com/arran4/send_to_linkwarden) [🔗](https://arran4.github.io/send_to_linkwarden/) | Mobile version of Linkwarden | flutter + utility, android, archiving, link, linkwarden, mobile |
 
 ### gentoo
 | Repository | Description | Tags |
@@ -230,7 +219,7 @@ Have questions or feedback? [Open an issue](https://github.com/arran4/arran4/iss
 | Repository | Description | Tags |
 |---|---|---|
 | [arran4/fontlengths](https://github.com/arran4/fontlengths) | Font lengths tester by generating pngs of each font and sorting by length automatically | go, font-length, fonts, for-fun, png-generator |
-| [arran4/g2](https://github.com/arran4/g2) [🔗](https://pkg.go.dev/github.com/arran4/g2) | g2 Gentoo Tools | go, gentoo, gentoo-utils |
+| [arran4/g2](https://github.com/arran4/g2) [🔗](https://arran4.github.io/g2/) | g2 Gentoo Tools | go, gentoo, gentoo-utils |
 | [arran4/go-template-functional-operations](https://github.com/arran4/go-template-functional-operations) | These functions enable a more functional programming style within template rendering, allowing you to easily perform operations like mapping, filtering, and finding indices directly within your templates. | go, functional-go-template, go-template, go-template-functions |
 | [arran4/goa4web](https://github.com/arran4/goa4web) | My everything website (server) from 2005 ported from C to GO. Ready for news, forums, link sharing, image sharing and more | go, cms, forum, image-sharing, link-sharing, news, personal, server, sql, webserver, website |
 | [arran4/gobookmarks](https://github.com/arran4/gobookmarks) | Landing page for when you open browsers / live bookmarks in go. | go, bookmarks, github, github-api, home-page, homepage, live-bookmarks, start-page, startpage, web |
@@ -248,6 +237,7 @@ Have questions or feedback? [Open an issue](https://github.com/arran4/arran4/iss
 ### go + library
 | Repository | Description | Tags |
 |---|---|---|
+| [arran4/datastoreutils](https://github.com/arran4/datastoreutils) [🔗](https://pkg.go.dev/github.com/arran4/datastoreutils) | Basic google cloud datastore helpers | go + library, datastore, google-app-engine, google-datastore |
 | [arran4/go-be-lazy](https://github.com/arran4/go-be-lazy) [🔗](https://pkg.go.dev/github.com/arran4/go-be-lazy) | Varidct based behavoural lazy evaluation | go + library, lazy, lazy-eval, lazy-evaluation |
 | [arran4/go-consume](https://github.com/arran4/go-consume) | String and slice consumption librareis | go + library, parser, parsing, string, tokenizer |
 | [arran4/go-dynamic-content](https://github.com/arran4/go-dynamic-content) | Lazy or weak content retrievers (stream, file, http, etc) | go + library, file-mapped-content, weak-pointer |
@@ -323,9 +313,9 @@ Have questions or feedback? [Open an issue](https://github.com/arran4/arran4/iss
 | [arran4/resume](https://github.com/arran4/resume) | Arrans Resume | cv, resume, typst |
 | [arran4/scoop-site-action](https://github.com/arran4/scoop-site-action) [🔗](https://arran4.github.io/scoop-bucket/) | Generate searchable Scoop bucket catalogue websites. |  |
 | [arran4/test3](https://github.com/arran4/test3) |  |  |
-| [arran4/tex_recipes_template](https://github.com/arran4/tex_recipes_template) | A very simple tex engine for recipes helpful for an AI world | recipes, template, tex |
 | [arran4/vim-barcode-sheet](https://github.com/arran4/vim-barcode-sheet) [🔗](https://arran4.github.io/barcode-cheatsheets) | Vim Barcodes Cheat Sheet to help with vim  | cheatsheet, vim |
 | [arran4/vlc-xattr-plugin](https://github.com/arran4/vlc-xattr-plugin) | A plugin for VLC to add "seen" to the `xdg.tags` list automatically when ever you watch anything | c, cmake, fs-attr, plugins, vlc, vlc-plugin, xattr |
+| [arran4/wall](https://github.com/arran4/wall) |  |  |
 | [arran4/whirlpool-forum-rss](https://github.com/arran4/whirlpool-forum-rss) [🔗](https://arran4.github.io/whirlpool-forum-rss/) | An RSS Generator for the Whirlpool.net.au forums | rss, whirlpool, whirlpool-forums |
 
 <!--repos-end-->
